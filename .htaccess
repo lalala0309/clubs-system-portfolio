@@ -1,0 +1,10 @@
+# Apache 2.4: không cho tải cấu hình riêng, SQL hay metadata dependency qua HTTP.
+<FilesMatch "(?i)^(\.env(?:\..*)?|.*\.(sql|log|bak|tmp|swp|zip|rar)|composer\.(json|lock)|package(-lock)?\.json|\.gitignore|\.editorconfig)$">
+    Require all denied
+</FilesMatch>
+
+# Chặn truy cập các thư mục nội bộ nếu dự án nằm trong document root.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)(\.git|secure_keys|vendor|node_modules)(/|$) - [F,L]
+</IfModule>

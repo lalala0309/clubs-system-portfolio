@@ -1,0 +1,62 @@
+﻿- 2026-12-28 | tankiet | Improve documentation, environment configuration and clean up source code
+- 2026-05-19 | tankiet | update booking and mail feature
+- 2026-05-19 | tankiet | Merge remote-tracking branch 'origin/fix/venue-lock'
+- 2026-05-19 | tankiet | Merge remote-tracking branch 'origin/feature-delete-sport1'
+- 2026-05-19 | tankiet | Merge remote-tracking branch 'origin/feature-delete-sport'
+- 2026-05-19 | tankiet | Dat san ca nhan + gui mail
+- 2026-05-18 | hthao | Xoa mon the thao
+- 2026-05-18 | hthao | Xoa san
+- 2026-05-13 | hthao | Them li do khoa san-user
+- 2026-05-12 | tankiet | merge profile into main
+- 2026-05-12 | tankiet | merge refactor branches into main
+- 2026-05-12 | tankiet | Logic dat san moi
+- 2026-05-11 | hthao | Them li do khoa san
+- 2026-05-07 | hthao | Them thong tin ca nhan
+- 2026-03-23 | lalala0309 | Create LICENSE
+- 2026-03-23 | tankiet | Log pay fee
+- 2026-03-22 | tankiet | Renew membership fee
+- 2026-03-22 | tankiet | Payfee + Voucher
+- 2026-03-21 | tankiet | Three levels of clubs
+- 2026-03-21 | tankiet | Server Deployment Phase 1
+- 2026-03-20 | tankiet | Server Deployment Phase 1
+- 2026-03-07 | tankiet | Select approve + select remove
+- 2026-03-04 | tankiet | install tailwind, bootstrap, chart
+- 2026-03-04 | tankiet | Commit
+- 2026-03-03 | tankiet | mobile
+- 2026-03-02 | tankiet | Priority
+- 2026-02-27 | tankiet | Huy khoa san
+- 2026-02-24 | BadBoy-Cool | update dashboard
+- 2026-02-24 | BadBoy-Cool | update dashboard manager
+- 2026-02-23 | tankiet | Pay fee
+- 2026-02-23 | tankiet | Profile
+- 2026-02-22 | tankiet | Huß╗╖ s├ón
+- 2026-02-11 | tankiet | Giß╗¢i hß║ín ─æß║╖t s├ón theo tß╗½ng s├ón
+- 2026-02-09 | tankiet | Kho├í s├ón + Setting l╞░ß╗út ─æß║╖t s├ón
+- 2026-02-08 | tankiet | Th├¬m s├ón
+- 2026-02-05 | BadBoy-Cool | Merge branch 'main' of https://github.com/lalala0309/clubs-system
+- 2026-02-05 | BadBoy-Cool | update 5/2 gß╗Öp admin + manager
+- 2026-02-04 | tankiet | Hu hon hu via an ba khia
+- 2026-02-04 | tankiet | Hu hon hu via an ba khia
+- 2026-02-04 | tankiet | Merge branch 'main' of https://github.com/lalala0309/clubs-system
+- 2026-02-04 | tankiet | Fix timetable UI + disable past slots + booked display
+- 2026-01-31 | BadBoy-Cool | update manager ─æß║╖t s├ón
+- 2026-01-29 | tankiet | Merge branch 'main' of https://github.com/lalala0309/clubs-system
+- 2026-01-29 | tankiet | Initial commit:
+- 2026-01-29 | BadBoy-Cool | Remove secure keys from repository
+- 2026-01-29 | BadBoy-Cool | admin
+- 2026-01-29 | BadBoy-Cool | admin
+- 2026-01-29 | BadBoy-Cool | admin
+- 2026-01-29 | tankiet | Initial commit: Chan dat san qua khu, Dat san truoc hai tuan
+- 2026-01-27 | tankiet | Initial commit: Chuyen tuan thanh cong nut dat lich
+- 2026-01-27 | tankiet | Initial commit: Database New
+- 2026-01-27 | tankiet | Initial commit: Database New
+- 2026-01-27 | tankiet | Initial commit: Quan ly duyet thanh vien
+- 2026-01-26 | tankiet | Initial commit: Quan ly Cau lac bo
+- 2026-01-21 | tankiet | Initial commit: Giao dien manager
+- 2026-01-19 | tankiet | Initial commit: Giao diß╗çn ─æß║╖t s├ón mobile
+- 2026-01-19 | tankiet | Initial commit: Giao diß╗çn ─æß║╖t s├ón mobile
+- 2026-01-18 | tankiet | Booking ground
+- 2026-01-17 | tankiet | Chuc nang: Dang ky cau lac bo
+- 2026-01-16 | tankiet | Chuc nang: lay thong tin cau lac bo
+- 2026-01-16 | tankiet | Giao dien, Chu n─âng: Danh sach cau lac bo dang ky
+- 2026-01-13 | tankiet | Initial commit: clubs system

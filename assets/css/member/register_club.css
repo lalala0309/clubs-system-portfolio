@@ -1,0 +1,51 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.club-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.active-menu {
+    background: linear-gradient(135deg, #4F46E5 0%, #2A53A2 100%);
+    color: white !important;
+    border-radius: 24px;
+}
+
+#right-panel {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+#right-panel.active {
+    width: 400px;
+    opacity: 1;
+}
+
+/* Responsive di động */
+#main-sidebar.show {
+    transform: translateX(0);
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+@media (max-width: 1024px) {
+    #right-panel.active {
+        position: fixed;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        z-index: 60;
+        width: 100%;
+        border-radius: 0;
+    }
+}

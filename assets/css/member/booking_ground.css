@@ -1,0 +1,614 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Right Panel */
+#right-panel {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+}
+
+#right-panel.active {
+    width: 300px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.view-hidden {
+    display: none !important;
+}
+
+.custom-scroll::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: #E2E8F0;
+    border-radius: 10px;
+}
+
+/* Table */
+.grid-table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.grid-table th,
+.grid-table td {
+    border: 1px solid #e2e8f0;
+}
+
+.grid-table th:first-child,
+.grid-table td:first-child {
+    width: 60px;
+}
+
+.grid-table th:not(:first-child),
+.grid-table td:not(:first-child) {
+    width: calc((100% - 60px) / 7);
+}
+
+.grid-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #f8fafc;
+    white-space: nowrap;
+}
+
+/* Grid Cell */
+.grid-cell {
+    height: 38px;
+    padding: 0;
+    overflow: hidden;
+    vertical-align: middle;
+    position: relative;
+    transition: background 0.15s;
+}
+
+.cell-available {
+    background: white;
+    cursor: pointer;
+}
+
+.cell-available:hover {
+    background: #f5f8ff;
+    outline: 2px solid #6366f1;
+    outline-offset: -2px;
+    z-index: 10;
+}
+
+.cell-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 8px;
+    line-height: 1.1;
+    padding: 2px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cell-past {
+    background: #f1f5f9 !important;
+    cursor: not-allowed !important;
+    position: relative;
+}
+
+.cell-locked {
+    background: #fef2f2 !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+    position: relative;
+}
+
+.cell-locked .lock-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #dc2626;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.cell-locked .lock-icon {
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+/* ── Ô của chính mình đã đặt → XANH LÁ ── */
+.cell-my-booking {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    cursor: pointer;
+}
+
+.cell-my-booking:hover {
+    background-color: #bbf7d0 !important;
+    outline: 2px solid #16a34a;
+    outline-offset: -2px;
+}
+
+/* ── Người khác đặt, ưu tiên THẤP HƠN → XANH DƯƠNG (có thể đè) ── */
+.cell-can-override {
+    background-color: #dbeafe !important;
+    color: #1e40af !important;
+    cursor: pointer;
+}
+
+.cell-can-override:hover {
+    background-color: #bfdbfe !important;
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+}
+
+/* ── Người khác đặt, ưu tiên CAO HƠN hoặc NGANG → ĐỎ (không thể đè) ── */
+.cell-no-override {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    cursor: not-allowed !important;
+}
+
+/* Giữ backward-compat với tên cũ nếu còn dùng ở inline map */
+.cell-available-priority {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    cursor: pointer;
+}
+
+.cell-no-priority {
+    background-color: #fef9c3 !important;
+    color: #854d0e !important;
+}
+
+.cell-booked {
+    background-color: #dbeafe !important;
+    color: #1e3a8a !important;
+}
+
+.cell-blue-light {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    cursor: not-allowed !important;
+}
+
+.grid-cell.selected {
+    outline: 2px solid #4f46e5 !important;
+    background: #eef2ff !important;
+    z-index: 5;
+}
+
+/* Court tabs */
+.court-tab.active {
+    background: #6366f1 !important;
+    color: white !important;
+    border-color: #6366f1 !important;
+}
+
+/* Time cell */
+.time-cell {
+    height: 38px;
+    white-space: nowrap;
+    line-height: 38px;
+    padding: 0;
+}
+
+/* Sidebar */
+#main-sidebar.show {
+    transform: translateX(0);
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* Panel title */
+#view-timetable h2 {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#view-timetable-panel {
+    background: white;
+    position: relative;
+    z-index: 10;
+}
+
+#view-clubs-panel {
+    background: white;
+    position: relative;
+    z-index: 10;
+}
+
+/* ── Badge loại người dùng ── */
+.user-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-type-badge.staff {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.user-type-badge.member {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.user-type-badge.guest {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Mobile <=1024px */
+@media (max-width: 1024px) {
+    #right-panel.active {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        top: 110px;
+        height: auto;
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+    }
+
+    #view-timetable>.px-5 {
+        position: relative;
+        z-index: 80;
+    }
+}
+
+/* Mobile <=768px */
+@media (max-width: 768px) {
+    .grid-cell {
+        height: 50px !important;
+        min-width: 50px !important;
+    }
+
+    .grid-table th:first-child,
+    .time-cell {
+        position: sticky;
+        left: 0;
+        z-index: 10;
+        background: #f8fafc;
+        width: 50px !important;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .cell-content .truncate {
+        max-width: 45px;
+        font-size: 7px;
+    }
+
+    #right-panel {
+        border-radius: 0 !important;
+    }
+
+    #right-panel.active {
+        position: fixed !important;
+        right: 0;
+        top: 67px;
+        bottom: 0;
+        width: 100%;
+        height: auto;
+        z-index: 60;
+    }
+
+    #view-timetable>.px-5 {
+        position: relative;
+        z-index: 80;
+        background: white;
+    }
+
+    /* Header compact */
+    #view-timetable .px-5.py-3.border-b {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 14px !important;
+        padding: 14px 16px !important;
+        min-height: 40px;
+    }
+
+    #view-timetable .px-5.py-3.border-b>.flex.items-center.gap-3:nth-of-type(1) {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 4px !important;
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    #view-timetable .px-5.py-3.border-b>.flex.items-center.gap-3:nth-of-type(1) .w-7.h-7 {
+        min-width: 24px !important;
+        width: 24px !important;
+        height: 24px !important;
+        flex-shrink: 0;
+    }
+
+    #view-timetable .px-5.py-3.border-b>.flex.items-center.gap-3:nth-of-type(1) .w-7.h-7 i {
+        font-size: 10px !important;
+    }
+
+    #view-timetable .px-5.py-3.border-b>.flex.items-center.gap-3:nth-of-type(1)>div {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+        min-width: 0;
+    }
+
+    #current-club-title {
+        font-size: 9px !important;
+        font-weight: 900 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #selected-court-label {
+        font-size: 7px !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #weeklyUsageBadge {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        gap: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        flex: 0 1 auto;
+        min-width: 0;
+        font-size: 7px !important;
+        font-weight: 700 !important;
+    }
+
+    #weeklyUsageBadge i {
+        display: none !important;
+    }
+
+    #weeklyUsageBadge span {
+        font-size: 7px !important;
+        white-space: nowrap !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block !important;
+        margin: 0 !important;
+    }
+
+    #weeklyUsageBadge>div {
+        display: contents !important;
+    }
+
+    #view-timetable .px-5.py-3.border-b>.flex.items-center.gap-3:nth-of-type(2) {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 3px !important;
+        flex: 0 1 auto;
+        margin-left: 5px;
+    }
+
+    #view-timetable .px-5.py-3.border-b>.flex.items-center.gap-3:nth-of-type(2) .flex.items-center.gap-2 {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 2px !important;
+        padding: 2px 4px !important;
+        background: white !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 6px !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    #view-timetable .px-5.py-3.border-b>.flex.items-center.gap-3:nth-of-type(2) .flex.items-center.gap-2 button {
+        padding: 0 2px !important;
+        margin: 0 !important;
+        font-size: 8px !important;
+        min-width: auto !important;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer !important;
+    }
+
+    .week-range-text {
+        font-size: 7px !important;
+        letter-spacing: -0.5px;
+        white-space: nowrap !important;
+        margin: 0 2px !important;
+    }
+
+    #legendToggle {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+        flex-shrink: 0;
+        padding: 0 !important;
+        font-size: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: 4px !important;
+    }
+
+    #view-timetable>div.flex.flex-1 {
+        flex-direction: column !important;
+        min-height: 0 !important;
+    }
+
+    #court-tabs-container {
+        width: 100% !important;
+        height: auto !important;
+        flex-direction: row !important;
+        gap: 10px !important;
+        border-right: none !important;
+        border-bottom: 1px solid #e5e7eb !important;
+        padding: 6px 0 !important;
+        padding-left: 8px;
+        background: #f8fafc;
+    }
+
+    #view-timetable>div.flex.flex-1>div.flex-1 {
+        width: 100% !important;
+    }
+
+    #court-tabs-container .court-tab {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 10px !important;
+        border-radius: 4px !important;
+    }
+
+    td.time-cell .time-text {
+        font-size: 7px !important;
+        display: block;
+        white-space: normal !important;
+        line-height: 1.1 !important;
+    }
+
+    .grid-table thead th:not(:first-child) {
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+
+    .grid-table thead th:not(:first-child):hover {
+        background: #f0f4ff !important;
+    }
+
+    .grid-table thead th.current-day-col {
+        background: #eef2ff !important;
+    }
+
+    .grid-table thead th.current-day-col div:first-child {
+        color: #4f46e5 !important;
+    }
+
+    .grid-table thead th.current-day-col div:last-child {
+        color: #4f46e5 !important;
+    }
+
+    .grid-table.view-1-day th:not(.current-day-col):not(:first-child),
+    .grid-table.view-1-day td:not(.current-day-col):not(:first-child) {
+        display: none !important;
+    }
+
+    .grid-table.view-1-day th.current-day-col,
+    .grid-table.view-1-day td.current-day-col {
+        width: calc(100% - 50px) !important;
+    }
+}
+
+/* Legend Mobile */
+@media (max-width: 768px) {
+    #colorLegend {
+        position: fixed !important;
+        top: 0 !important;
+        right: -320px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100vh !important;
+        background: white !important;
+        z-index: 999 !important;
+        padding: 24px !important;
+        border-radius: 20px 0 0 20px !important;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    #colorLegend.active {
+        right: 0 !important;
+    }
+
+    #colorLegend span {
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+
+    .grid-table.view-1-day .grid-cell {
+        height: 50px !important;
+        overflow: visible !important;
+    }
+
+    .grid-table.view-1-day .cell-content {
+        font-size: 13px !important;
+        padding: 4px 4px !important;
+        gap: 3px !important;
+        align-items: flex-start !important;
+        overflow: visible !important;
+    }
+
+    .grid-table.view-1-day .cell-content div:first-child {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+    }
+
+    .grid-table.view-1-day .cell-content div:last-child {
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        opacity: 0.65;
+    }
+}
+
+/* ── Môn cá nhân: ô còn chỗ ── */
+.cell-individual-partial {
+    cursor: pointer !important;
+}
+
+.cell-individual-partial:hover {
+    filter: brightness(0.95);
+}
+
+/* ── Môn cá nhân: ô kín chỗ ── */
+.cell-individual-full {
+    cursor: pointer !important;
+}
+
+.cell-individual-full:hover {
+    filter: brightness(0.95);
+}

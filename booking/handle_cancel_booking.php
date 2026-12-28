@@ -1,0 +1,60 @@
+<?php
+
+// Xử lý hủy lịch đặt sân từ giao diện quản lý.
+
+require_once '../config/database.php';
+require_once '../vendor/autoload.php'; // nếu dùng PHPMailer
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+session_start();
+
+// Nhận dữ liệu từ frontend
+$data = json_decode(file_get_contents("php://input"), true);
+$bookingID = $data['bookingID'] ?? null;
+
+if (!$bookingID) {
+    echo json_encode(['status' => 'error', 'message' => 'Thiếu bookingID']);
+    exit;
+}
+
+// Lấy thông tin bookig
+$stmt = $conn->prepare("
+    SELECT b.*, u.full_name, u.email, g.name AS ground_name
+    FROM bookings b
+    JOIN users u ON b.userID = u.userID
+    JOIN grounds g ON b.groundID = g.groundID
+    WHERE b.id = ?
+");
+
+$stmt->bind_param("i", $bookingID);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result->num_rows === 0) {
+    echo json_encode(['status' => 'error', 'message' => 'Không tìm thấy lịch']);
+    exit;
+}
+
+$booking = $result->fetch_assoc();
+
+// Xoá booking
+$delete = $conn->prepare("
+    DELETE FROM bookings 
+    WHERE id = ?
+");
+
+$delete->bind_param("i", $bookingID);
+$delete->execute();
+
+if ($delete->affected_rows === 0) {
+    echo json_encode([
+        'status' => 'error',
+        'message' => 'Không thể xoá lịch'
+    ]);
+    exit;
+}
+
+
+echo json_encode(['status' => 'success']);

@@ -1,0 +1,24 @@
+# Composer / npm
+/vendor/
+/node_modules/
+
+# Cấu hình riêng và biến môi trường
+/config/google.php
+.env
+.env.*
+!.env.example
+/secure_keys/
+
+# IDE và hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Tệp tạm và bản sao lưu
+*.log
+*.tmp
+*.bak
+*.swp
+*.rar
+*.zip
